@@ -3,7 +3,7 @@ services:
     image: ghcr.io/yasirurashmika/lankatransit-frontend:latest
     container_name: lankatransit-frontend
     ports:
-      - "8080:80"
+      - "8081:80"
     depends_on:
       - backend
     restart: unless-stopped
