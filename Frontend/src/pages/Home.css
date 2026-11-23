@@ -1,0 +1,488 @@
+
+/* ==============================
+   GLOBAL HOME PAGE STYLES
+================================ */
+
+.home-page {
+    min-height: 100vh;
+    background: #07111f;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-page p {
+    color: #a8b5c7;
+    line-height: 1.7;
+}
+
+.home-page section {
+    padding: 90px 8%;
+}
+
+/* ==============================
+   NAVIGATION BAR
+================================ */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0b1728;
+    border-bottom: 1px solid #1e293b;
+}
+
+.navbar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #38bdf8;
+}
+
+.navbar-links a:last-child {
+    background: #0284c7;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+}
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    min-height: 520px;
+    background:
+        radial-gradient(circle at 80% 40%, #12365a 0%, transparent 40%),
+        #07111f;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #102d46;
+    color: #38bdf8;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 0 0 22px;
+}
+
+.hero-content h1 span {
+    color: #38bdf8;
+}
+
+.hero-content > p {
+    max-width: 520px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #0284c7;
+    color: white;
+    border: none;
+}
+
+.primary-button:hover {
+    background: #0369a1;
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+}
+
+.secondary-button:hover {
+    background: #102d46;
+}
+
+/* ==============================
+   HERO BUS VISUAL
+================================ */
+
+.hero-visual {
+    flex: 1;
+    max-width: 460px;
+    padding: 35px;
+    background: #101f33;
+    border: 1px solid #263b55;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.bus-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #172b43;
+    border-radius: 12px;
+}
+
+.bus-icon {
+    font-size: 35px;
+}
+
+.bus-card strong {
+    font-size: 17px;
+}
+
+.bus-card p {
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.bus-status {
+    margin-left: auto;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.bus-status span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.route-line {
+    display: flex;
+    align-items: center;
+    margin: 35px 10px 12px;
+}
+
+.route-point {
+    width: 15px;
+    height: 15px;
+    border: 3px solid #38bdf8;
+    border-radius: 50%;
+}
+
+.route-track {
+    flex: 1;
+    height: 3px;
+    background: #38bdf8;
+}
+
+.route-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* ==============================
+   SECTION HEADINGS
+================================ */
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-heading > span {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 3vw, 36px);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    font-size: 15px;
+}
+
+/* ==============================
+   FEATURES
+================================ */
+
+.features-section {
+    background: #0b1728;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: #101f33;
+    border: 1px solid #263b55;
+    padding: 28px 22px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #38bdf8;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+}
+
+.feature-card p {
+    font-size: 14px;
+}
+
+/* ==============================
+   BUS STATUS
+================================ */
+
+.bus-list {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bus-status-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px;
+    background: #101f33;
+    border: 1px solid #263b55;
+    border-radius: 12px;
+}
+
+.bus-number {
+    background: #075985;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bus-details {
+    flex: 1;
+}
+
+.bus-details h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.status.delayed {
+    color: #fbbf24;
+}
+
+.bus-eta {
+    text-align: right;
+}
+
+.bus-eta small {
+    display: block;
+    color: #94a3b8;
+}
+
+.bus-eta strong {
+    font-size: 20px;
+    color: #38bdf8;
+}
+
+/* ==============================
+   HOW IT WORKS
+================================ */
+
+.how-section {
+    background: #0b1728;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.step {
+    text-align: center;
+    padding: 25px;
+}
+
+.step > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    background: #075985;
+    color: white;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.step h3 {
+    font-size: 19px;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px 8%;
+    background: #050c16;
+    border-top: 1px solid #1e293b;
+}
+
+.footer strong {
+    color: #38bdf8;
+    font-size: 20px;
+}
+
+.footer p {
+    font-size: 13px;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+    .hero-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-visual {
+        max-width: 100%;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home-page section {
+        padding: 60px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .features-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-status-card {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .bus-details h3 {
+        font-size: 14px;
+    }
+
+    .bus-eta strong {
+        font-size: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+}

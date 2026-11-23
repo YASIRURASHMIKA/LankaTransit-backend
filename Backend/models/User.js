@@ -4,13 +4,19 @@ const userSchema = new mongoose.Schema(
     {
         name: {
             type: String,
-            required: true
+            required: true,
+            trim: true,
+            maxlength: 60
         },
 
+        // lowercase + trim: "Test@Mail.com" and "test@mail.com" are the same account.
         email: {
             type: String,
             required: true,
-            unique: true
+            unique: true,
+            lowercase: true,
+            trim: true,
+            maxlength: 254
         },
 
         password: {

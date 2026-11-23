@@ -1,0 +1,40 @@
+services:
+  frontend:
+    image: ghcr.io/yasirurashmika/lankatransit-frontend:latest
+    container_name: lankatransit-frontend
+    ports:
+      # Default 8080. On the university computer create a file named ".env"
+      # next to this file containing:  FRONTEND_PORT=8081
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: ghcr.io/yasirurashmika/lankatransit-backend:latest
+    container_name: lankatransit-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - Backend/.env
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+    # The health check itself is defined inside the backend image (Dockerfile).
+
+  mongodb:
+    image: mongo:7
+    container_name: lankatransit-mongodb
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
