@@ -23,7 +23,7 @@ pipeline {
         stage('Start Application') {
             steps {
                 sh '''
-                    docker compose up -d
+                    BACKEND_PORT=3001 FRONTEND_PORT=8082 docker compose up -d
                 '''
             }
         }
@@ -39,7 +39,7 @@ pipeline {
         stage('Test Backend') {
             steps {
                 sh '''
-                    curl -f http://localhost:3000/
+                    curl -f http://localhost:3001/
                 '''
             }
         }
@@ -47,7 +47,7 @@ pipeline {
         stage('Test Frontend') {
             steps {
                 sh '''
-                    curl -f http://localhost:8081/
+                    curl -f http://localhost:8082/
                 '''
             }
         }
