@@ -20,7 +20,7 @@ pipeline {
             }
         }
 
-        stage('Start Application') {
+        stage('Deploy') {
             steps {
                 sh '''
                     BACKEND_PORT=3001 FRONTEND_PORT=8082 docker compose up -d --force-recreate
