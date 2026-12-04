@@ -14,6 +14,7 @@ pipeline {
         stage('Validate Compose') {
             steps {
                 sh '''
+                    cp /home/user/LankaTransit-backend/Backend/.env Backend/.env
                     docker compose config --quiet
                 '''
             }
