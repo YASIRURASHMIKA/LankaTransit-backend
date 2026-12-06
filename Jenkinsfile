@@ -20,6 +20,12 @@ pipeline {
             }
         }
 
+        stage('Pull Images') {
+            steps {
+                sh 'docker compose pull'
+            }
+        }
+
         stage('Deploy') {
             steps {
                 sh '''
@@ -55,11 +61,11 @@ pipeline {
 
     post {
         success {
-            echo 'CI pipeline completed successfully!'
+            echo 'CI/CD pipeline completed successfully!'
         }
 
         failure {
-            echo 'CI pipeline failed!'
+            echo 'CI/CD pipeline failed!'
         }
     }
 }
