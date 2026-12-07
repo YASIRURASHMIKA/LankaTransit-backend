@@ -20,6 +20,24 @@ pipeline {
             }
         }
 
+stage('Test GHCR Authentication') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'ghcr-lankatransit',
+                usernameVariable: 'GHCR_USERNAME',
+                passwordVariable: 'GHCR_TOKEN'
+            )
+        ]) {
+            sh '''
+                echo "$GHCR_TOKEN" | docker login ghcr.io \
+                    -u "$GHCR_USERNAME" \
+                    --password-stdin
+            '''
+        }
+    }
+}
+
         stage('Pull Images') {
             steps {
                 sh 'docker compose pull'
