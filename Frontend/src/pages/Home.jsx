@@ -1,34 +1,18 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "../auth/useAuth";
+import { useRoutes } from "../hooks/useRoutes";
 import "./Home.css";
 
 function Home() {
-    const buses = [
-        {
-            number: "138",
-            route: "Colombo → Maharagama",
-            status: "On Route",
-            eta: "8 min"
-        },
-        {
-            number: "100",
-            route: "Panadura → Colombo",
-            status: "On Route",
-            eta: "12 min"
-        },
-        {
-            number: "177",
-            route: "Kaduwela → Colombo",
-            status: "Delayed",
-            eta: "18 min"
-        }
-    ];
+    const { user } = useAuth();
+    const { routes, loading, error } = useRoutes();
+
+    // Only the first few routes are shown on the home page.
+    // Everything here comes from the backend database. Nothing is made up.
+    const shownRoutes = routes.slice(0, 5);
+    const firstRoute = routes[0];
 
     const features = [
-        {
-            icon: "🚌",
-            title: "Bus Tracking",
-            description:
-                "Track buses and check their current journey status."
-        },
         {
             icon: "📍",
             title: "Routes & Stops",
@@ -36,16 +20,22 @@ function Home() {
                 "Find available routes and important bus stops easily."
         },
         {
-            icon: "⏱️",
-            title: "Estimated Arrival",
+            icon: "🚌",
+            title: "Bus Tracking (planned)",
             description:
-                "Get estimated arrival times for buses on your route."
+                "Live bus locations need a GPS data source and are not part of this version."
+        },
+        {
+            icon: "⏱️",
+            title: "Estimated Arrival (planned)",
+            description:
+                "Arrival times will be added together with live tracking."
         },
         {
             icon: "🔔",
-            title: "Service Alerts",
+            title: "Service Alerts (planned)",
             description:
-                "Stay informed about delays and important service updates."
+                "Delay and service notices are planned for a later version."
         }
     ];
 
@@ -61,8 +51,12 @@ function Home() {
                 <div className="navbar-links">
                     <a href="#home">Home</a>
                     <a href="#features">Features</a>
-                    <a href="#buses">Live Buses</a>
-                    <a href="/login">Login</a>
+                    <a href="#routes">Routes</a>
+                    {user ? (
+                        <Link to="/dashboard">Dashboard</Link>
+                    ) : (
+                        <Link to="/login">Login</Link>
+                    )}
                 </div>
             </nav>
 
@@ -80,8 +74,8 @@ function Home() {
                     </h1>
 
                     <p>
-                        A smarter way to find routes, track buses,
-                        and plan your journey across Sri Lanka.
+                        A smarter way to find bus routes and plan
+                        your journey across Sri Lanka.
                     </p>
 
                     <div className="hero-buttons">
@@ -89,13 +83,11 @@ function Home() {
                             className="primary-button"
                             onClick={() =>
                                 document
-                                    .getElementById("buses")
-                                    ?.scrollIntoView({
-                                        behavior: "smooth"
-                                    })
+                                    .getElementById("routes")
+                                    ?.scrollIntoView({ behavior: "smooth" })
                             }
                         >
-                            Track a Bus
+                            View Routes
                         </button>
 
                         <button
@@ -103,9 +95,7 @@ function Home() {
                             onClick={() =>
                                 document
                                     .getElementById("features")
-                                    ?.scrollIntoView({
-                                        behavior: "smooth"
-                                    })
+                                    ?.scrollIntoView({ behavior: "smooth" })
                             }
                         >
                             Explore Features
@@ -116,18 +106,17 @@ function Home() {
 
                 <div className="hero-visual">
                     <div className="bus-card">
-                        <div className="bus-icon">
-                            🚌
-                        </div>
+                        <div className="bus-icon">🚌</div>
 
                         <div>
-                            <strong>Bus 138</strong>
-                            <p>Colombo → Maharagama</p>
-                        </div>
-
-                        <div className="bus-status">
-                            <span></span>
-                            Live
+                            <strong>
+                                {firstRoute ? `Route ${firstRoute.routeNumber}` : "Bus routes"}
+                            </strong>
+                            <p>
+                                {firstRoute
+                                    ? `${firstRoute.origin} → ${firstRoute.destination}`
+                                    : "Route information for Sri Lanka"}
+                            </p>
                         </div>
                     </div>
 
@@ -138,8 +127,8 @@ function Home() {
                     </div>
 
                     <div className="route-labels">
-                        <span>Colombo</span>
-                        <span>Maharagama</span>
+                        <span>{firstRoute ? firstRoute.origin : "Start"}</span>
+                        <span>{firstRoute ? firstRoute.destination : "Destination"}</span>
                     </div>
                 </div>
             </section>
@@ -157,17 +146,10 @@ function Home() {
                 </div>
 
                 <div className="features-grid">
-                    {features.map((feature, index) => (
-                        <div
-                            className="feature-card"
-                            key={index}
-                        >
-                            <div className="feature-icon">
-                                {feature.icon}
-                            </div>
-
+                    {features.map((feature) => (
+                        <div className="feature-card" key={feature.title}>
+                            <div className="feature-icon">{feature.icon}</div>
                             <h3>{feature.title}</h3>
-
                             <p>{feature.description}</p>
                         </div>
                     ))}
@@ -175,45 +157,39 @@ function Home() {
 
             </section>
 
-            {/* Bus Status */}
-            <section className="buses-section" id="buses">
+            {/* Routes from the backend */}
+            <section className="buses-section" id="routes">
 
                 <div className="section-heading">
-                    <span>LIVE STATUS</span>
-                    <h2>Active buses</h2>
-                    <p>
-                        Example live transport information
-                        from the LankaTransit system.
-                    </p>
+                    <span>ROUTES</span>
+                    <h2>Bus routes</h2>
+                    <p>Route information stored in the LankaTransit database.</p>
                 </div>
 
                 <div className="bus-list">
 
-                    {buses.map((bus, index) => (
-                        <div
-                            className="bus-status-card"
-                            key={index}
-                        >
-                            <div className="bus-number">
-                                {bus.number}
-                            </div>
+                    {loading && <p>Loading routes...</p>}
+
+                    {error && <p>{error}</p>}
+
+                    {!loading && !error && shownRoutes.length === 0 && (
+                        <p>No routes have been added yet.</p>
+                    )}
+
+                    {shownRoutes.map((route) => (
+                        <div className="bus-status-card" key={route._id}>
+                            <div className="bus-number">{route.routeNumber}</div>
 
                             <div className="bus-details">
-                                <h3>{bus.route}</h3>
-                                <span
-                                    className={
-                                        bus.status === "Delayed"
-                                            ? "status delayed"
-                                            : "status"
-                                    }
-                                >
-                                    ● {bus.status}
-                                </span>
+                                <h3>{route.origin} → {route.destination}</h3>
+                                {route.description && (
+                                    <span className="status">{route.description}</span>
+                                )}
                             </div>
 
                             <div className="bus-eta">
-                                <small>ETA</small>
-                                <strong>{bus.eta}</strong>
+                                <small>STOPS</small>
+                                <strong>{route.stops.length}</strong>
                             </div>
                         </div>
                     ))}
@@ -234,29 +210,20 @@ function Home() {
 
                     <div className="step">
                         <div>1</div>
-                        <h3>Find your route</h3>
-                        <p>
-                            Search for the route and stops
-                            you need.
-                        </p>
+                        <h3>Create an account</h3>
+                        <p>Register for free and sign in.</p>
                     </div>
 
                     <div className="step">
                         <div>2</div>
-                        <h3>Find your bus</h3>
-                        <p>
-                            Check available buses and their
-                            current status.
-                        </p>
+                        <h3>Find your route</h3>
+                        <p>Search for the route number, origin or destination.</p>
                     </div>
 
                     <div className="step">
                         <div>3</div>
                         <h3>Start your journey</h3>
-                        <p>
-                            Use the information to plan
-                            your trip efficiently.
-                        </p>
+                        <p>Use the stop information to plan your trip.</p>
                     </div>
 
                 </div>
@@ -267,9 +234,7 @@ function Home() {
             <footer className="footer">
                 <div>
                     <strong>🚌 LankaTransit</strong>
-                    <p>
-                        Smart public transport for Sri Lanka.
-                    </p>
+                    <p>Smart public transport for Sri Lanka.</p>
                 </div>
 
                 <div className="footer-right">
@@ -282,4 +247,3 @@ function Home() {
 }
 
 export default Home;
-

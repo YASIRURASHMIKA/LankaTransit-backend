@@ -1,0 +1,122 @@
+/* Small styles shared by the pages added after the first version.
+   They reuse the colours of the existing Dashboard and Login pages. */
+
+.page-status {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #07111f;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 24px;
+}
+
+.page-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #07111f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.page-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.page-button.danger { background: #f87171; }
+
+.page-button.ghost {
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+}
+
+a.action-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.panel {
+    background: #0b1728;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.panel + .panel { margin-top: 16px; }
+
+.form-grid {
+    display: grid;
+    gap: 14px;
+    max-width: 520px;
+}
+
+.form-grid label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+}
+
+.form-grid input,
+.form-grid textarea,
+.search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    background: #07111f;
+    color: #f1f5f9;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-grid input:disabled { opacity: 0.6; }
+
+.notice {
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.notice.error { background: #3b1219; color: #fca5a5; }
+.notice.success { background: #052e1a; color: #86efac; }
+.notice.info { background: #0f2a43; color: #93c5fd; }
+
+.route-list { display: grid; gap: 12px; margin-top: 16px; }
+
+.route-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #0b1728;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.route-badge {
+    min-width: 56px;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #07111f;
+    font-weight: bold;
+}
+
+.route-item h3 { margin: 0 0 4px; font-size: 17px; }
+.route-item p { margin: 4px 0; color: #94a3b8; font-size: 14px; }
+.route-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.stop-list { color: #cbd5e1; font-size: 13px; }
+
+.auth-switch { margin-top: 14px; text-align: center; font-size: 14px; }
+.auth-switch a { color: #38bdf8; }

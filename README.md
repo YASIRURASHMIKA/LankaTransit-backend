@@ -127,9 +127,29 @@ This stops and removes the containers while preserving the MongoDB data volume. 
 | POST | `/api/auth/register` | Register a user |
 | POST | `/api/auth/login` | Log in and receive a JWT |
 | GET | `/api/auth/profile` | Access a protected user profile |
+| PUT | `/api/auth/profile` | Change the logged-in user's name |
 | GET | `/api/auth/admin` | Access an admin-protected route |
+| GET | `/api/routes` | List / search bus routes (public) |
+| POST/PUT/DELETE | `/api/routes[/:id]` | Manage routes (admin only) |
+| GET | `/api/health` | Health check (used by Docker) |
 
 Protected endpoints require a valid JWT in the request's authorization header.
+
+## Running the tests
+
+Tests need a MongoDB that is used ONLY for testing. The database name must end with `_test`
+(the tests refuse to run otherwise, so your real data is never touched).
+
+```bash
+cd Backend
+npm ci
+# optional, this is the default:  MONGO_URI_TEST=mongodb://127.0.0.1:27017/lankatransit_test
+npm test
+```
+
+## More documentation
+
+See [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) for the architecture, CI workflow and deployment steps.
 
 ## Current Deployment Approach
 
