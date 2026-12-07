@@ -20,27 +20,48 @@ pipeline {
             }
         }
 
-stage('Test GHCR Authentication') {
-    steps {
-        withCredentials([
-            usernamePassword(
-                credentialsId: 'ghcr-lankatransit',
-                usernameVariable: 'GHCR_USERNAME',
-                passwordVariable: 'GHCR_TOKEN'
-            )
-        ]) {
-            sh '''
-                echo "$GHCR_TOKEN" | docker login ghcr.io \
-                    -u "$GHCR_USERNAME" \
-                    --password-stdin
-            '''
-        }
-    }
-}
 
-        stage('Pull Images') {
+        stage('Build Docker Images') {
             steps {
-                sh 'docker compose pull'
+                sh '''
+                    docker build \
+                        -t ghcr.io/yasirurashmika/lankatransit-backend:${BUILD_NUMBER} \
+                        -t ghcr.io/yasirurashmika/lankatransit-backend:latest \
+                        ./Backend
+
+                    docker build \
+                        -t ghcr.io/yasirurashmika/lankatransit-frontend:${BUILD_NUMBER} \
+                        -t ghcr.io/yasirurashmika/lankatransit-frontend:latest \
+                        ./Frontend
+                '''
+            }
+        }
+
+        stage('Push Docker Images') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'ghcr-lankatransit',
+                        usernameVariable: 'GHCR_USERNAME',
+                        passwordVariable: 'GHCR_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+                            -u "$GHCR_USERNAME" \
+                            --password-stdin
+
+                        trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+
+                        docker push ghcr.io/yasirurashmika/lankatransit-backend:${BUILD_NUMBER}
+                        docker push ghcr.io/yasirurashmika/lankatransit-backend:latest
+
+                        docker push ghcr.io/yasirurashmika/lankatransit-frontend:${BUILD_NUMBER}
+                        docker push ghcr.io/yasirurashmika/lankatransit-frontend:latest
+                    '''
+                }
             }
         }
 
