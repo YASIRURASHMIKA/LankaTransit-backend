@@ -20,18 +20,17 @@ pipeline {
             }
         }
 
-
         stage('Build Docker Images') {
             steps {
                 sh '''
                     docker build \
-                        -t ghcr.io/yasirurashmika/lankatransit-backend:${BUILD_NUMBER} \
-                        -t ghcr.io/yasirurashmika/lankatransit-backend:latest \
+                        -t yasirunawod/lankatransit-backend:${BUILD_NUMBER} \
+                        -t yasirunawod/lankatransit-backend:latest \
                         ./Backend
 
                     docker build \
-                        -t ghcr.io/yasirurashmika/lankatransit-frontend:${BUILD_NUMBER} \
-                        -t ghcr.io/yasirurashmika/lankatransit-frontend:latest \
+                        -t yasirunawod/lankatransit-frontend:${BUILD_NUMBER} \
+                        -t yasirunawod/lankatransit-frontend:latest \
                         ./Frontend
                 '''
             }
@@ -41,25 +40,25 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'ghcr-lankatransit',
-                        usernameVariable: 'GHCR_USERNAME',
-                        passwordVariable: 'GHCR_TOKEN'
+                        credentialsId: 'dockerhub-lankatransit',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
                     )
                 ]) {
                     sh '''
                         set +x
 
-                        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
-                            -u "$GHCR_USERNAME" \
+                        printf '%s' "$DOCKERHUB_TOKEN" | docker login \
+                            -u "$DOCKERHUB_USERNAME" \
                             --password-stdin
 
-                        trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+                        trap 'docker logout >/dev/null 2>&1 || true' EXIT
 
-                        docker push ghcr.io/yasirurashmika/lankatransit-backend:${BUILD_NUMBER}
-                        docker push ghcr.io/yasirurashmika/lankatransit-backend:latest
+                        docker push yasirunawod/lankatransit-backend:${BUILD_NUMBER}
+                        docker push yasirunawod/lankatransit-backend:latest
 
-                        docker push ghcr.io/yasirurashmika/lankatransit-frontend:${BUILD_NUMBER}
-                        docker push ghcr.io/yasirurashmika/lankatransit-frontend:latest
+                        docker push yasirunawod/lankatransit-frontend:${BUILD_NUMBER}
+                        docker push yasirunawod/lankatransit-frontend:latest
                     '''
                 }
             }
@@ -68,6 +67,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
+                    docker compose pull
                     BACKEND_PORT=3001 FRONTEND_PORT=8082 docker compose up -d --force-recreate
                 '''
             }
