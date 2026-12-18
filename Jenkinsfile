@@ -84,7 +84,21 @@ pipeline {
         stage('Test Backend') {
             steps {
                 sh '''
-                    curl -f http://localhost:3001/
+                    echo "Waiting for backend to become ready..."
+
+                    for i in $(seq 1 15); do
+                        if curl -fsS http://localhost:3001/; then
+                            echo
+                            echo "Backend is ready!"
+                            exit 0
+                        fi
+
+                        echo "Backend not ready yet. Waiting 2 seconds..."
+                        sleep 2
+                    done
+
+                    echo "Backend did not become ready."
+                    exit 1
                 '''
             }
         }
