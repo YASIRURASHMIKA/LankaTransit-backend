@@ -65,55 +65,56 @@ pipeline {
         }
 
         stage('Deploy to Azure') {
-	    steps {
-	        sh '''
-	            ssh -i /home/user/.ssh/id_ed25519 \
-	                -o StrictHostKeyChecking=no \
-	                azureuser@172.198.79.209 \
-	                'cd ~/lankatransit && docker compose pull && docker compose up -d --force-recreate'
-	        '''
-	    }
-	}
+            steps {
+                sh '''
+                    ssh -i /home/user/.ssh/id_ed25519 \
+                        -o StrictHostKeyChecking=no \
+                        azureuser@172.198.79.209 \
+                        'cd ~/lankatransit && docker compose pull && docker compose up -d --force-recreate'
+                '''
+            }
+        }
 
         stage('Check Azure Containers') {
-	    steps {
-	        sh '''
-	            ssh -i /home/user/.ssh/id_ed25519 \
-	                -o StrictHostKeyChecking=no \
-	                azureuser@172.198.79.209 \
-	                'cd ~/lankatransit && docker compose ps'
-	        '''
-	    }
-	}
+            steps {
+                sh '''
+                    ssh -i /home/user/.ssh/id_ed25519 \
+                        -o StrictHostKeyChecking=no \
+                        azureuser@172.198.79.209 \
+                        'cd ~/lankatransit && docker compose ps'
+                '''
+            }
+        }
 
         stage('Test Backend') {
             steps {
-	        sh '''
-	            echo "Testing Azure backend..."
+                sh '''
+                    echo "Testing Azure backend..."
 
-	            ssh -i /home/user/.ssh/id_ed25519 \
-	                -o StrictHostKeyChecking=no \
-	                azureuser@172.198.79.209 \
-	                'curl -fsS http://localhost:3000/'
+                    ssh -i /home/user/.ssh/id_ed25519 \
+                        -o StrictHostKeyChecking=no \
+                        azureuser@172.198.79.209 \
+                        'curl -fsS http://localhost:3000/'
 
-	            echo
-	            echo "Azure backend test passed!"
-	        '''
-	    }
-	}
+                    echo
+                    echo "Azure backend test passed!"
+                '''
+            }
+        }
 
         stage('Test Frontend') {
-	    steps {
-	        sh '''
-	            echo "Testing Azure frontend..."
+            steps {
+                sh '''
+                    echo "Testing Azure frontend..."
 
-	            curl -f http://172.198.79.209/
+                    curl -f http://172.198.79.209/
 
-	            echo
-	            echo "Azure frontend test passed!"
-	        '''
-	    }
-	}
+                    echo
+                    echo "Azure frontend test passed!"
+                '''
+            }
+        }
+    }
 
     post {
         success {
